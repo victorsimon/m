@@ -1,8 +1,14 @@
+import json
+import os
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import contradiction  # noqa: E402
+import verifier  # noqa: E402
 from contradiction import aggregate, commands, formal_problem, pairs, score, z3_verdict  # noqa: E402
 
 SMT = '(set-logic UF) ; (check-sat) in a comment\n(declare-const p Bool)\n(assert (! p :named a1))\n(assert (! (not |x)y|) :named b1))'
@@ -69,6 +75,70 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual((s["m"]["correct"], s["m"]["refer"], s["m"]["passes"]), (1, 1, True))
         self.assertFalse(s["n"]["passes"])
         self.assertEqual((s["o"]["wrong_ids"], s["o"]["passes"]), (["y"], False))
+
+
+class JudgeExitStatusTest(unittest.TestCase):
+    """The real CLI over synthetic recorded judgements: no model, network or credential is used."""
+
+    PLAIN = "Every task has an owner."
+
+    def judge_cli(self, verdicts, *flags):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            glossary, doc, record = (root / name for name in ("glossary.md", "doc.md", "record.jsonl"))
+            glossary.write_text("[GLO.1] {kind: definition; defines: Task; variants: task}\nA unit of work.\n")
+            text = "Every [[task]] has an owner.\n"
+            doc.write_text("[TSK.1] {kind: rule; derives: INTENT}\n" + text
+                           + "[TSK.2] {kind: rule; derives: INTENT}\n" + text)
+            state = {"a": self.PLAIN, "b": self.PLAIN, "definitions": {"Task": "A unit of work."}}
+            record.write_text(json.dumps({
+                "ids": ["TSK.1", "TSK.2"], "input_hash": verifier.input_hash(state),
+                "template": contradiction.TEMPLATE_SHA256[:12], "model": contradiction.MODEL,
+                "runs": [{"verdict": v, "evidence": "synthetic"} for v in verdicts]}) + "\n")
+            before = record.read_text()
+            # Without a key, a missing recorded run cannot reach any model: the request fails before it is sent.
+            env = {k: v for k, v in os.environ.items() if k != "OPENROUTER_API_KEY"}
+            result = subprocess.run([sys.executable, str(Path(contradiction.__file__)), "judge",
+                                     str(glossary), str(doc), str(record), *flags],
+                                    capture_output=True, text=True, env=env)
+            rows = [json.loads(line) for line in record.read_text().splitlines()]
+            return result, rows, before == record.read_text()
+
+    def counts(self, **n):
+        return "\t".join(f"{k}={n.get(k, 0)}" for k in ("contradiction", "compatible", "refer", "incomplete"))
+
+    def test_compatible_only_exits_zero(self):
+        result, rows, _ = self.judge_cli(["compatible"] * 3)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(self.counts(compatible=1), result.stdout)
+        self.assertEqual([r["verdict"] for r in rows], ["compatible"])
+
+    def test_contradiction_exits_nonzero_with_diagnostics(self):
+        result, rows, _ = self.judge_cli(["contradiction"] * 3)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(self.counts(contradiction=1), result.stdout)
+        self.assertIn("  CONTRADICTION\tTSK.1,TSK.2\tsynthetic", result.stdout)
+        self.assertEqual([r["verdict"] for r in rows], ["contradiction"])
+
+    def test_referral_exits_nonzero_with_diagnostics(self):
+        result, rows, _ = self.judge_cli(["compatible", "compatible", "refer"])
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(self.counts(refer=1), result.stdout)
+        self.assertIn("  REFER\tTSK.1,TSK.2\tsynthetic", result.stdout)
+        self.assertEqual([r["verdict"] for r in rows], ["refer"])
+
+    def test_incomplete_exits_nonzero_without_credentials(self):
+        result, rows, _ = self.judge_cli(["compatible", "compatible"])
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(self.counts(incomplete=1), result.stdout)
+        self.assertIn("  INCOMPLETE\tTSK.1,TSK.2\t", result.stdout)
+        self.assertEqual([r["verdict"] for r in rows], ["incomplete"])
+
+    def test_dry_run_still_exits_zero_and_keeps_the_record(self):
+        result, _rows, unchanged = self.judge_cli(["contradiction"] * 3, "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), "pairs\t1")
+        self.assertTrue(unchanged)
 
 
 if __name__ == "__main__":

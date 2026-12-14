@@ -3,7 +3,7 @@
 
 Usage: tools/contradiction.py run PROMPT_DIR CASES_JSON OUT_JSONL MODEL Z3_PATH   (needs OPENROUTER_API_KEY)
        tools/contradiction.py score OUT_JSONL LABELS_JSON
-       tools/contradiction.py judge GLOSSARY DOC RECORD_JSONL [--dry-run]   -> SLP.26 over a document (exit 1 unless complete)
+       tools/contradiction.py judge GLOSSARY DOC RECORD_JSONL [--dry-run]   -> SLP.26 over a document (exit 0 only when every pair is compatible; exit 1 on any contradiction, referral or incomplete pair)
 CASES_JSON is a list of {id, a, b}; only a and b reach the model, one pair per request.
 LABELS_JSON maps id -> {contradiction: bool}. Every verdict is contradiction, compatible, refer or invalid.
 """
@@ -225,7 +225,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["judge"]:
         if r["verdict"] != "compatible":
             print(f"  {r['verdict'].upper()}\t{','.join(r['ids'])}\t{r['evidence'][:200]}")
     print(f"cost_usd\t{sum(r['cost'] for r in rows):.6f}")
-    sys.exit(1 if counts["incomplete"] else 0)
+    # Fail closed: only a run in which every pair is compatible exits 0.
+    sys.exit(1 if counts["contradiction"] or counts["refer"] or counts["incomplete"] else 0)
 
 if __name__ == "__main__" and sys.argv[1:2] == ["score"]:
     rows = [json.loads(line) for line in open(sys.argv[2])]

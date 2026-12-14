@@ -1,4 +1,4 @@
-# Task-resolution methodology — v5
+# Task-resolution methodology — v6 (status: proposal)
 
 ## 0. Purpose
 
