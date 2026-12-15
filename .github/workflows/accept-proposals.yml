@@ -34,6 +34,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          # Dedicated deploy key: the only identity allowed to bypass main's PR rule.
+          ssh-key: ${{ secrets.ACCEPTANCE_DEPLOY_KEY }}
       - name: Verify the merge and authorize cleanup
         id: target
         env:
