@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-15 — repair: the acceptance workflow moves from `pull_request_target`, now blocked by GitHub on public repositories, to pushes on `main` verified against the merged PR, plus a guarded manual recovery. PR #2 was merged but its cleanup never ran; v6 keeps its proposal marker until recovered. No draft-content or version change.
+
 - 2026-11-26 — v6 (status: proposal): repairs the contradiction judge exit contract in `tools/contradiction.py judge`: exit nonzero on any contradiction, referral or incomplete pair, zero only when every pair is compatible; diagnostics, aggregation, calibration, `--dry-run` and evidence are unchanged. An offline regression runs the real CLI over synthetic recorded judgements for the compatible, contradiction, referral and incomplete cases, with no model call or credential. Only the draft heading changes; no element text or glossary change. Verification and acceptance are pending.
 
 - 2026-11-26 — automation: merging a PR into `main` accepts proposals; a GitHub Actions workflow removes draft/glossary proposal markers in a checked follow-up commit. Historical records remain unchanged; local tests cover cleanup and idempotence. No draft-content or version change.
