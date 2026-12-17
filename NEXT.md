@@ -1,20 +1,17 @@
-# Next — state and pending decisions (2026-11-26)
+# Next — state and pending decisions (2026-12-15)
 
-State: v5 is accepted. The clean accepted base is commit 090e5b3; all four entry checks passed twice on it. PR #1 was merged and its GitHub cleanup succeeded. v6 (status: proposal) is a repair iteration for the contradiction judge exit contract. Its verification and acceptance are pending: no v6 check has been run yet.
+State: v6 is accepted on `main` (merge of PR #2, marker cleanup 41e92eb after PRs #3 and #4). The accepted commit passed all four checks twice with identical results: mechanical slop 0; contradiction 347 compatible, 0 contradictions, referrals or incomplete, exit 0; redundancy 57 clean (27 delegated), economy 0, 0 defects, escalations or incomplete; 37 tests. Recorded judgements were reused (SLP.14); this is not a fresh re-sampling of the models.
 
-v6 proposal (pending verification):
-- `tools/contradiction.py judge` exits nonzero on any contradiction, referral or incomplete pair and zero only when every pair is compatible. Diagnostics, aggregation, calibration, `--dry-run` and evidence are unchanged.
-- `tests/test_contradiction.py` adds an offline regression that runs the real CLI over synthetic recorded judgements for the compatible, contradiction, referral and incomplete cases. It uses no real model and no credential; the incomplete case runs without `OPENROUTER_API_KEY`.
-- `docs/methodology-draft.md` changes only its heading, to v6 (status: proposal). Element text and the glossary are unchanged.
-
-To close v6, run the four checks and the tests, then repeat them against the same artefacts and judgement records; compare counts, decisions, completeness and exit codes (not elapsed test time or per-invocation cost). SLP.14 reuses recorded judgements; this is not an independent re-sampling of the models.
+Run the checks on any new base, twice, comparing counts, decisions, completeness and exit codes (not elapsed time or cost):
 - Mechanical figures: `python3 tools/measure.py docs/glossary.md docs/methodology-draft.md`.
-- Contradiction (SLP.26): `python3 tools/contradiction.py judge docs/glossary.md docs/methodology-draft.md judgements/contradiction-v5-3x.jsonl`; with the repaired contract the exit code itself is part of the result.
-- Redundancy (SLP.12, SLP.13, SLP.28): `python3 tools/verifier.py judge docs/glossary.md docs/methodology-draft.md calibration/w5/thresholds.json judgements/redundancy-v5.jsonl`. Escalations: `python3 tools/delegate.py resolve docs/glossary.md docs/methodology-draft.md judgements/redundancy-v5.jsonl`, then run the verifier again to apply decisions.
+- Contradiction (SLP.26): `python3 tools/contradiction.py judge docs/glossary.md docs/methodology-draft.md judgements/contradiction-v5-3x.jsonl`. It exits nonzero on any contradiction, referral or incomplete pair.
+- Redundancy (SLP.12, SLP.13, SLP.28): `python3 tools/verifier.py judge docs/glossary.md docs/methodology-draft.md calibration/w5/thresholds.json judgements/redundancy-v5.jsonl`. Escalations: `python3 tools/delegate.py resolve docs/glossary.md docs/methodology-draft.md judgements/redundancy-v5.jsonl`, then run the verifier again.
 - Tests: `python3 -m unittest discover -s tests`.
 Paid checks need `OPENROUTER_API_KEY=$(pi auth print-api-key --provider openrouter)`.
 
-Pending user validation: the v6 version label, until its pull request is merged. Merging the pull request into `main` accepts it, and the acceptance workflow removes the proposal marker in a follow-up commit.
+Pending user validation: none. The draft and glossary have no proposal markers.
+
+The first assisted campaign (N=1, v6) was stopped as `failed`: the change reached `main` verified, but repairing the acceptance CI touched paths outside the campaign's authorized scope. Future campaign scopes should allow for acceptance-infrastructure failures.
 
 ## Merge acceptance automation
 
@@ -23,7 +20,8 @@ Pending user validation: the v6 version label, until its pull request is merged.
 - `tools/accept_proposals.py` removes proposal metadata from element headers and the version-heading label in `docs/methodology-draft.md` and `docs/glossary.md`. Body text and historical records, including this snapshot and `CHANGELOG.md`, remain unchanged.
 - The workflow runs tests and mechanical measurement before committing. Marker removal does not alter element text or semantic judgement inputs. It does not call paid models.
 - If a cleanup commit is needed and `main` has advanced after the merged commit, its push fails safely rather than overwriting later changes; resolve against the new branch state before accepting additional markers. When the merged snapshot has no markers to remove, the job succeeds without pushing.
-- The workflow ran successfully on GitHub for PR #1. For PR #2 it failed before any job started: GitHub now blocks `pull_request_target` on public repositories by default, and refused a retry. The v6 marker is still present on `main`; recover it with the manual dispatch once this repair is merged. The push-based workflow ran for PR #3: it verified the merge, passed the checks and prepared the cleanup, but `GITHUB_TOKEN` cannot bypass the PR rule on `main`, so the push was rejected.
+- History: it ran for PR #1. For PR #2 `pull_request_target` was blocked by GitHub before any job started and could not be retried. For PR #3 the push-based run passed its checks but `GITHUB_TOKEN` could not bypass the PR rule. From PR #4 it pushes with the dedicated deploy key and succeeded (cleanup 41e92eb, which also accepted v6).
+- Every deploy key, including the local `~/.ssh/pi` key, is a ruleset bypass actor and can push directly to `main`.
 
 Also open:
 - `workflow_agent` could not load `@earendil-works/pi-coding-agent` in this environment. Clean-context recommendation and review used separate ephemeral Pi CLI processes with only read-only tools and no extensions, MCP, skills or conversation history.
