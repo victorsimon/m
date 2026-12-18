@@ -1,4 +1,4 @@
-# Task-resolution methodology — v7 (status: proposal)
+# Task-resolution methodology — v8 (status: proposal)
 
 ## 0. Purpose
 
@@ -64,6 +64,9 @@ Properties of a [[communication]]: fidelity, shared [[language]], direction, tim
 [INT.5] {kind: rule; derives: INT.2}
 [[drift]] can empty the original [[intent]] of meaning.
 
+[INT.6] {kind: rule; derives: INT.4, INT.5, QUA.5, INTENT; status: proposal}
+During [[monitoring]], alignment is checked transitively against every ancestor [[intent]] up to the originating root. A change that departs from the recorded [[intent]] of a [[level]] or stops serving an ancestor [[intent]] is legitimate evolution if and only if it is explicitly agreed by the [[parties]] holding each affected [[intent]] and recorded as the updated [[intent]]; any unagreed or unrecorded departure, including [[drift]], is a [[defect]] resolved under QUA.5.
+
 ## 4. Tasks
 
 [TSK.1] {kind: rule; derives: STR.4}
@@ -83,6 +86,12 @@ Managing [[tasks]] covers execution, [[verification]] and measurement.
 
 [TSK.6] {kind: rule; derives: TSK.4}
 [[autonomy]] is a goal of each [[task]], not a standard or a whole. Its boundary is set by the [[exceptions]] of the [[agreement]].
+
+[TSK.7] {kind: rule; derives: TSK.6, QUA.2, QUA.6, QUA.9; status: proposal}
+Verifiability enables [[autonomy]] without guaranteeing it. Higher verifiability lets an [[agreement]] grant wider [[autonomy]] (fewer [[moments]] and fewer [[exceptions]] that escalate) only when [[verification]] intercepts [[defects]] before their harm exceeds [[tolerability]] or intermediate actions remain reversible; lower verifiability requires earlier [[moments]] or more [[exceptions]] that escalate to hold the [[tolerability]] boundary of QUA.6.
+
+[TSK.8] {kind: rule; derives: TSK.3, PUR.2, INTENT; status: proposal}
+Measurement of a [[task]] covers four scale-invariant dimensions: conformance (fulfilment of [[intent]], [[defect]] counts and [[diagnosis]]), time (duration, latency and throughput), resource ([[capability]] consumed) and coordination ([[communication]] fidelity, [[drift]] and rate of [[exceptions]] or escalations).
 
 ## 5. Capability
 
@@ -132,6 +141,15 @@ The possible responses to a [[diagnosis]] are: accept, accept with reservations,
 
 [QUA.6] {kind: rule; derives: QUA.5, TSK.6}
 What is [[tolerable]] within the [[agreement]] is resolved at its own [[level]]; what is not is escalated. [[tolerability]] marks the boundary of [[autonomy]].
+
+[QUA.7] {kind: rule; derives: STR.4, INT.4, QUA.2; status: proposal}
+[[quality]] is not an intrinsic property of an [[artefact]] in isolation; its criteria bind an [[artefact]] to a [[task]] under its [[intent]]. Every attribute of QUA.2 is evaluated on that relation, so the same [[artefact]] can pass [[verification]] for one [[task]] and fail for another.
+
+[QUA.8] {kind: rule; derives: QUA.1, PUR.3, TSK.8; status: proposal}
+Product [[quality]] and process [[quality]] are separated by [[verifying]] the delivered result and the execution of the [[task]] (its [[agreement]], procedural [[know-how]] and execution record) as distinct [[artefacts]] with separate [[quality]] criteria. Both are measured on the dimensions of TSK.8, and passing [[verification]] on one does not imply passing on the other.
+
+[QUA.9] {kind: rule; derives: QUA.1, QUA.2, INTENT; status: proposal}
+Every [[constraint]] is classified by its [[verification]] method into one of three disjoint classes: deterministic (repeating the [[verification]] on an unchanged [[artefact]] returns an identical [[diagnosis]]), calibrated (a repeatable protocol with calibrated thresholds and an explicit escalation band), or unverified (requiring direct [[judgement]] without a repeatable protocol). The verifiability share of a [[task]] is the fraction of its active [[constraints]] in the deterministic or calibrated classes.
 
 ## 7. Slop
 
@@ -242,17 +260,3 @@ The chosen decidable logic is Description Logic `ALC` (TBox and ABox with witnes
 
 [SLP.31] {kind: claim; derives: SLP.30; evidence: calibration/logic-autoresearch.jsonl; status: proposal}
 Under the isolated [[evaluator]] of SLP.17–SLP.20 across four [[corpora]] (clean, seeded, [[hold-out]] and scale of 130 [[elements]]), `horn-el` failed the [[hold-out]] (error 1), `alc-compact-v1` failed the scale [[corpus]] (error 3), and both `alc-tableau` (813 lines) and `alc-compact-v2` (376 lines) passed every [[corpus]] with zero error and identical repeated output; `alc-compact-v2` won the SLP.20 tie-break.
-
-## 8. Open questions
-
-[OPN.1] {kind: question; derives: STR.4}
-Is [[quality]] a property of the result, or of the relation between [[task]] and result?
-
-[OPN.2] {kind: question; derives: TSK.6}
-Does [[autonomy]] depend on verifiability, so that the more verifiable a result is, the more it can be delegated?
-
-[OPN.3] {kind: question; derives: TSK.3}
-What are the dimensions of measurement, and how is the [[quality]] of a product separated from the [[quality]] of a process?
-
-[OPN.4] {kind: question; derives: INT.5}
-During [[monitoring]], how is [[drift]] told apart from legitimate evolution?
