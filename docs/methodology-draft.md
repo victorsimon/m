@@ -1,4 +1,4 @@
-# Task-resolution methodology — v8 (status: proposal)
+# Task-resolution methodology — v9 (status: proposal)
 
 ## 0. Purpose
 
@@ -260,3 +260,11 @@ The chosen decidable logic is Description Logic `ALC` (TBox and ABox with witnes
 
 [SLP.31] {kind: claim; derives: SLP.30; evidence: calibration/logic-autoresearch.jsonl; status: proposal}
 Under the isolated [[evaluator]] of SLP.17–SLP.20 across four [[corpora]] (clean, seeded, [[hold-out]] and scale of 130 [[elements]]), `horn-el` failed the [[hold-out]] (error 1), `alc-compact-v1` failed the scale [[corpus]] (error 3), and both `alc-tableau` (813 lines) and `alc-compact-v2` (376 lines) passed every [[corpus]] with zero error and identical repeated output; `alc-compact-v2` won the SLP.20 tie-break.
+
+## 8. Pilot implementation
+
+[PLT.1] {kind: rule; derives: PUR.3, COM.2, INT.6, QUA.3, QUA.8, QUA.9, SLP.30; status: proposal}
+The Antigravity pilot plugin at `.agents/plugins/m-methodology/` maps the methodology onto native agent primitives: `SessionStart` injects [[intent]] and [[agreement]], `rules/AGENTS.md` holds active normative [[know-how]], `skills/` holds procedural [[know-how]], `PostToolUse` and `Stop` enforce continuous [[monitoring]] and zero-[[slop]] closure, and `tools/verify_rc.py` emits a graded [[diagnosis]] with double-pass repeatability [[verification]].
+
+[PLT.2] {kind: claim; derives: PLT.1; evidence: tests/test_antigravity_pilot.py; status: proposal}
+The Antigravity pilot plugin passes automated contract tests covering plugin manifest and layout discovery, camelCase protojson hook contracts (`SessionStart`, `PostToolUse` and `Stop` with `continuationActive` loop guard), graded [[diagnosis]] classification, and double-pass deterministic [[verification]].

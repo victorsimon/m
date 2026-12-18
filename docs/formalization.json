@@ -4583,6 +4583,110 @@
           ]
         ]
       ]
+    },
+    "PLT.1": {
+      "source_hash": "b35c341278ce3c5f",
+      "axioms": [
+        [
+          "SubClassOf",
+          "AntigravityPilotPlugin",
+          [
+            "And",
+            [
+              "Some",
+              "injectsAtSessionStart",
+              "Intent"
+            ],
+            [
+              "Some",
+              "injectsAtSessionStart",
+              "Agreement"
+            ],
+            [
+              "Some",
+              "storesNormativeRules",
+              "NormativeKnowHow"
+            ],
+            [
+              "Some",
+              "storesRunbooks",
+              "ProceduralKnowHow"
+            ],
+            [
+              "Some",
+              "enforcesContinuousCheck",
+              "Monitoring"
+            ],
+            [
+              "Some",
+              "enforcesClosureGate",
+              "Impeccable"
+            ],
+            [
+              "Some",
+              "emitsGradedReport",
+              "Diagnosis"
+            ]
+          ]
+        ],
+        [
+          "ClassAssertion",
+          "AntigravityPilotPlugin",
+          "mMethodologyAntigravityPlugin"
+        ]
+      ]
+    },
+    "PLT.2": {
+      "source_hash": "7f6e7ea3a2816061",
+      "axioms": [
+        [
+          "SubClassOf",
+          "ContractVerifiedPlugin",
+          [
+            "And",
+            "AntigravityPilotPlugin",
+            [
+              "Some",
+              "verifiedByContractSuite",
+              "PilotContractTestSuite"
+            ]
+          ]
+        ],
+        [
+          "ClassAssertion",
+          "ContractVerifiedPlugin",
+          "mMethodologyAntigravityPlugin"
+        ],
+        [
+          "RoleAssertion",
+          "verifiedByContractSuite",
+          "mMethodologyAntigravityPlugin",
+          "testAntigravityPilotSuite"
+        ],
+        [
+          "ClassAssertion",
+          [
+            "And",
+            "PilotContractTestSuite",
+            [
+              "Some",
+              "covers",
+              "HookProtojsonContract"
+            ],
+            [
+              "Some",
+              "covers",
+              "GradedDiagnosisCheck"
+            ],
+            [
+              "Some",
+              "covers",
+              "DoublePassVerification"
+            ]
+          ],
+          "testAntigravityPilotSuite"
+        ]
+      ]
     }
   }
 }
