@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-18 — v7 (status: proposal): chooses Description Logic `ALC` (TBox+ABox with witnessed concept coherence) as the decidable logic under SLP.11, installs the winning candidate `tools/logic_verifier.py` (376 non-blank lines, 0 error across 4 isolated corpora in `calibration/logic-autoresearch.jsonl`, 57 tests), adds SLP.30–SLP.31, and formalises all 126 declarative elements of the glossary and draft in `docs/formalization.json`. Verified twice with identical results: mechanical slop 0, formal ALC slop 0 (0 MUS, 0 redundant, 0 stale), 57 tests OK.
+
 - 2026-12-18 — intent & delegation: project intent amended with user approval to cover agent ecosystems such as Pi or Antigravity (`.intent/project.md`); user delegated full execution of an RC covering Level 1 (methodology refinement & closing open questions), Level 2 (decidable-logic verification via isolated autoresearch comparison), and a Level 3 pilot in Antigravity. Draft and glossary changes remain marked `status: proposal` until PR merge.
 
 - 2026-12-15 — repair: the acceptance workflow pushes its cleanup with a dedicated deploy key allowed to bypass the PR-only ruleset on `main`; `GITHUB_TOKEN` was rejected for PR #3. No draft-content or version change.

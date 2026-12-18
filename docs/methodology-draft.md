@@ -1,4 +1,4 @@
-# Task-resolution methodology — v6
+# Task-resolution methodology — v7 (status: proposal)
 
 ## 0. Purpose
 
@@ -236,6 +236,12 @@ Ties go to the candidate with fewer non-blank lines of implementation and config
 
 [SLP.21] {kind: rule; derives: SLP.17, TSK.6}
 The comparison loop is a delegated [[task]] with its own [[agreement]]: autonomous inside, validated by the user at the end.
+
+[SLP.30] {kind: rule; derives: SLP.11, SLP.17, SLP.19, SLP.20; status: proposal}
+The chosen decidable logic is Description Logic `ALC` (TBox and ABox with witnessed concept coherence). Each declarative [[element]] (definition, rule or [[claim]]) is formalised in `docs/formalization.json` with the SHA-256 hash of its text and used [[glossary]] definitions. `tools/logic_verifier.py` checks all mechanical [[figures]], formalisation freshness, every minimal unsatisfiable subset (`fit`) and independent redundancy (`economy`) over Σ', exiting zero if and only if [[slop]] is zero.
+
+[SLP.31] {kind: claim; derives: SLP.30; evidence: calibration/logic-autoresearch.jsonl; status: proposal}
+Under the isolated [[evaluator]] of SLP.17–SLP.20 across four [[corpora]] (clean, seeded, [[hold-out]] and scale of 130 [[elements]]), `horn-el` failed the [[hold-out]] (error 1), `alc-compact-v1` failed the scale [[corpus]] (error 3), and both `alc-tableau` (813 lines) and `alc-compact-v2` (376 lines) passed every [[corpus]] with zero error and identical repeated output; `alc-compact-v2` won the SLP.20 tie-break.
 
 ## 8. Open questions
 
