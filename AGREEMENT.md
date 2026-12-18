@@ -13,6 +13,7 @@ Base agreement for developing the methodology in `docs/methodology-draft.md`. It
 - **Exceptions**: a contradiction with the intent stops the work and is raised in three lines (Drift / Intent says / Reject or amend the intent?), following the `work-intent` skill.
 
 ## History
+- 2026-12-18: the user amended the project intent to cover agent ecosystems such as Pi or Antigravity, and delegated full execution of a Release Candidate covering Level 1 (methodology refinement and closing open questions), Level 2 (decidable-logic verification via isolated evaluation), and a Level 3 pilot in Antigravity; draft and glossary changes remain marked `status: proposal` until PR merge.
 - 2026-11-26: the user defined merging a pull request as acceptance of its proposals; post-merge cleanup is automated with GitHub Actions.
 - 2026-11-18: agreement validated by the user.
 - 2026-11-25: the user delegated decisions to the agent until the conditions for the first iteration hold ("toma tú las decisiones necesarias o lanza un agente con contexto limpio que decida"). Draft changes made under the delegation are marked `status: proposal` and await the user's validation.

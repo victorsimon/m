@@ -1,8 +1,12 @@
 # Changelog
 
+- 2026-12-18 — intent & delegation: project intent amended with user approval to cover agent ecosystems such as Pi or Antigravity (`.intent/project.md`); user delegated full execution of an RC covering Level 1 (methodology refinement & closing open questions), Level 2 (decidable-logic verification via isolated autoresearch comparison), and a Level 3 pilot in Antigravity. Draft and glossary changes remain marked `status: proposal` until PR merge.
+
 - 2026-12-15 — repair: the acceptance workflow pushes its cleanup with a dedicated deploy key allowed to bypass the PR-only ruleset on `main`; `GITHUB_TOKEN` was rejected for PR #3. No draft-content or version change.
 
 - 2026-12-15 — repair: the acceptance workflow moves from `pull_request_target`, now blocked by GitHub on public repositories, to pushes on `main` verified against the merged PR, plus a guarded manual recovery. PR #2 was merged but its cleanup never ran; v6 keeps its proposal marker until recovered. No draft-content or version change.
+
+- 2026-12-14 — storage: move the project intent to `.intent/project.md` without changing its contents or history. No draft version change.
 
 - 2026-11-26 — v6 (status: proposal): repairs the contradiction judge exit contract in `tools/contradiction.py judge`: exit nonzero on any contradiction, referral or incomplete pair, zero only when every pair is compatible; diagnostics, aggregation, calibration, `--dry-run` and evidence are unchanged. An offline regression runs the real CLI over synthetic recorded judgements for the compatible, contradiction, referral and incomplete cases, with no model call or credential. Only the draft heading changes; no element text or glossary change. Verification and acceptance are pending.
 
