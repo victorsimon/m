@@ -58,23 +58,26 @@ def _collect_intents(root: Path) -> Tuple[Optional[Path], List[Path]]:
 
 def build_session_message(candidates: List[Path]) -> Optional[str]:
     """Locate .intent/ and AGREEMENT.md and format SessionStart systemMessage text."""
-    intent_root: Optional[Path] = None
+    project_root: Optional[Path] = None
+    tasks_root: Optional[Path] = None
     project_file: Optional[Path] = None
     active_tasks: List[Path] = []
     agreement_file: Optional[Path] = None
 
     for cand in candidates:
-        if project_file is None and not active_tasks:
+        if project_file is None or not active_tasks:
             pf, tasks = _collect_intents(cand)
-            if pf is not None or tasks:
-                intent_root = cand
+            if project_file is None and pf is not None:
+                project_root = cand
                 project_file = pf
+            if not active_tasks and tasks:
+                tasks_root = cand
                 active_tasks = tasks
         if agreement_file is None:
             ag = cand / "AGREEMENT.md"
             if ag.is_file():
                 agreement_file = ag
-        if (project_file is not None or active_tasks) and agreement_file is not None:
+        if project_file is not None and agreement_file is not None:
             break
 
     if project_file is None and not active_tasks and agreement_file is None:
@@ -86,10 +89,10 @@ def build_session_message(candidates: List[Path]) -> Optional[str]:
         "(Drift: ... / Intent says: ... / Reject or amend the intent?)."
     ]
     if project_file is not None:
-        rel = project_file.relative_to(intent_root) if intent_root else project_file
+        rel = project_file.relative_to(project_root) if project_root else project_file
         sections.append(f"--- {rel} ---\n{_read_trimmed(project_file)}")
     for task_path in active_tasks:
-        rel = task_path.relative_to(intent_root) if intent_root else task_path
+        rel = task_path.relative_to(tasks_root) if tasks_root else task_path
         sections.append(f"--- {rel} (active task intent) ---\n{_read_trimmed(task_path)}")
     if agreement_file is not None:
         sections.append(f"--- AGREEMENT.md ---\n{_read_trimmed(agreement_file)}")

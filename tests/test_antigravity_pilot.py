@@ -120,7 +120,7 @@ class PluginStructureTest(unittest.TestCase):
         self.assertTrue(manifest_path.is_file())
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("name"), "m-methodology")
-        allowed_manifest_keys = {"name", "author", "homepage", "repository", "disabled"}
+        allowed_manifest_keys = {"name", "version", "author", "homepage", "repository", "disabled"}
         self.assertTrue(set(manifest.keys()) <= allowed_manifest_keys)
 
         hooks_path = PLUGIN_ROOT / "hooks.json"

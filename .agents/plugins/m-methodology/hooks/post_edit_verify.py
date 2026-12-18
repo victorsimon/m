@@ -62,6 +62,9 @@ def _resolve_target(raw_path: str, payload: dict) -> Optional[Tuple[Path, Path]]
 def main() -> int:
     try:
         payload = _common.read_stdin_json()
+        if payload.get("error"):
+            print("{}")
+            return 0
         raw_path = _extract_edited_path(payload)
         if not raw_path:
             print("{}")
